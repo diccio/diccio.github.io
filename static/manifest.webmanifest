@@ -1,0 +1,17 @@
+{
+  "name": "Diccio",
+  "short_name": "Diccio",
+  "description": "El diccionario libre del español, sin publicidad.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9f8f5",
+  "theme_color": "#f9f8f5",
+  "icons": [
+    { "src": "img/diccio.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "img/diccio-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/diccio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/diccio-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
