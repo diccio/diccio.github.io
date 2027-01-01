@@ -108,7 +108,7 @@ def on_mount():
         height: calc(2.1rem + 1rem * 1.25);
     }
 
-    /* The blue edge outside the white frame turns gold, like the letter */
+    /* The red edge outside the white frame turns gold, like the letter */
     .brand a:hover .logo {
         --rim: #e3b341;
     }
