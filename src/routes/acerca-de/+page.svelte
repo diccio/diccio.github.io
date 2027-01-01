@@ -46,7 +46,7 @@ DESCRIPTION = "Diccio, un diccionario libre del español sin publicidad, hecho c
     <h2>Historia</h2>
     <p>
         Diccio es el hermano español de <a href="https://dico.forge.apps.education.fr" target="_blank" rel="noopener">Dico</a>,
-        el diccionario libre del francés, y de <a href="https://endict.github.io" target="_blank" rel="noopener">EnDict</a>,
+        el diccionario libre del francés, y de <a href="https://endict.github.io" target="_blank" rel="noopener">Dict</a>,
         el del inglés. Está desarrollado con el framework
         <a href="https://svelthon.dev" target="_blank" rel="noopener">Svelthon</a>.
     </p>
