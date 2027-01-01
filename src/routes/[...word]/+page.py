@@ -2,8 +2,8 @@ import diccio
 
 __js__ = {"@sveltejs/kit": ["redirect"]}
 
-# The words are written at build with their article (vite.config.js lists them), those past the
-# budget drawn in the browser by the shared page
+# Every word is written at build with its article (vite.config.js lists them); forms and variants
+# are drawn in the browser by the shared page, which sends them on to their word
 prerender = "auto"
 
 

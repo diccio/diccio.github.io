@@ -36,6 +36,11 @@ def links(words):
                      else f'<a href="{diccio.href(w)}">{escape(w)}</a>' for w in words)
 
 
+def alike(homophones):
+    """Homophones as links, each with the speakers it holds for when it does not always (« para hablantes yeístas »)."""
+    return ", ".join(links([w]) + (f' <span class="note">({escape(note)})</span>' if note else "") for w, note in homophones)
+
+
 def emphasize(example):
     """An example with the headword's occurrences set apart, as the Wiktionary marks them."""
     text, spans = example[0], example[2]
@@ -166,15 +171,18 @@ def on_out(event):
 
     {#each entries as entry, n}
         {sound => told(n, "i")}
+        {syllables => told(n, "sb")}
+        {said_alike => told(n, "ho")}
+        {near => told(n, "pa")}
         {etymology => told(n, "e")}
         {numbered => len(entry.s) > 1}
         {marks => numbers(entry.s)}
         <section class="entry" class:numbered>
             <p class="lemma">
                 {#if many}<span class="homograph">{n + 1}.</span>{/if}<span class="headword">{word}{#if entry.get("fe")}, {entry.fe}{/if}</span>{#if entry.get("va")}{" "}<i>o</i>{" "}{#each entry.va as other, j}{", " if j else ""}<span class="headword variant">{other}</span>{/each}{/if}
-                {#each sound or [] as said}<span class="phon">{#if said[0]}<span class="accent">{said[0]}</span>{" "}{/if}{said[1]}</span>{" "}{/each}
+                {#each (sound or [])[:2] as said}<span class="phon">{#if said[0]}<span class="accent">{said[0]}</span>{" "}{/if}{said[1]}</span>{" "}{/each}
                 {#if n == 0}
-                    {#each recordings as heard}
+                    {#each recordings[:1] as heard}
                         <button class="play" onclick={lambda: play(heard[1])} aria-label={"Escuchar la pronunciación" + (f" ({heard[0]})" if heard[0] else "")}>
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path class="cone" d="M3 7.5 H 6 L 10 4 V 16 L 6 12.5 H 3 Z" /><path d="M13 7 Q 14.6 10 13 13 M15.5 5 Q 18.4 10 15.5 15" /></svg>{#if heard[0]}<span class="accent">{heard[0]}</span>{/if}
                         </button>
@@ -187,6 +195,20 @@ def on_out(event):
                 {#if entry.get("pl")}<span class="plural">pl. <b>{entry.pl}</b></span>{/if}
                 {#if etymology}<span class="etymology">— {#if isinstance(etymology, list)}{#each etymology as part}{#if isinstance(part, list)}<a href={diccio.href(part[-1])} data-word={part[-1]}>{part[0]}</a>{:else}{part}{/if}{/each}{:else}{etymology}{/if}</span>{/if}
             </p>
+            <!-- The syllables and the stress, then the other varieties' transcriptions and recordings -->
+            {#if syllables or (sound or [])[2:] or (n == 0 and recordings[1:])}
+                <p class="said">
+                    {#if syllables}{#if syllables[0]}<span class="syllables">{syllables[0]}</span>{" "}{/if}{#if syllables[1] or syllables[2]}<span class="label">{", ".join([x for x in syllables[1:] if x])}</span>{" "}{/if}{/if}
+                    {#each (sound or [])[2:] as said}<span class="phon"><span class="accent">{said[0]}</span>{" "}{said[1]}</span>{" "}{/each}
+                    {#if n == 0}
+                        {#each recordings[1:] as heard}
+                            <button class="play" onclick={lambda: play(heard[1])} aria-label={"Escuchar la pronunciación" + (f" ({heard[0]})" if heard[0] else "")}>
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path class="cone" d="M3 7.5 H 6 L 10 4 V 16 L 6 12.5 H 3 Z" /><path d="M13 7 Q 14.6 10 13 13 M15.5 5 Q 18.4 10 15.5 15" /></svg>{#if heard[0]}<span class="accent">{heard[0]}</span>{/if}
+                            </button>
+                        {/each}
+                    {/if}
+                </p>
+            {/if}
 
             {#each entry.s as sense, i}
                 <p class="sense" class:sub={sense.get("u") and not marks[i].isdigit()}>
@@ -205,6 +227,8 @@ def on_out(event):
                 </p>
             {/each}
 
+            {#if said_alike}<p class="tail"><span class="label">homófonos</span> {@html alike(said_alike)}</p>{/if}
+            {#if near}<p class="tail"><span class="label">parónimos</span> {@html links(near)}</p>{/if}
             {#if entry.get("sy")}<p class="tail"><span class="label">sin.</span> {@html links(entry.sy)}</p>{/if}
             {#if entry.get("an")}<p class="tail"><span class="label">ant.</span> {@html links(entry.an)}</p>{/if}
             {#if entry.get("de")}<p class="tail derived"><span class="label">locuciones</span> {@html links(entry.de)}</p>{/if}
@@ -365,6 +389,25 @@ def on_out(event):
 
     .play .accent {
         color: var(--accent);
+    }
+
+    .said {
+        margin: -0.3rem 0 0.55rem;
+        text-align: left;
+    }
+
+    .said .phon {
+        margin-right: 0.3rem;
+    }
+
+    .syllables {
+        font-family: var(--narrow);
+        letter-spacing: 0.02em;
+    }
+
+    .tail :global(.note) {
+        color: var(--ink-soft);
+        font-style: italic;
     }
 
     /* The way to a verb's conjugation, in its headword line where one looks first */

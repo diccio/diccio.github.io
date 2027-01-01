@@ -31,8 +31,10 @@ los necesita. `i/` ordena las palabras por sus dos primeras letras, cada una con
 archivo de `a/` que contiene su artículo y su peso, que dice si es corriente según las
 frecuencias de wordfreq. `a/` contiene los artículos, en orden alfabético: para cada palabra, sus
 entradas, con su categoría (`p`), el femenino (`fe`), un plural que no solo añade s o es (`pl`),
-sus pronunciaciones (`i`, una lista de [variedad, transcripción]) y su grabación en Wikimedia
-Commons (`a`), la etimología (`e`, un texto, o una lista de
+sus pronunciaciones (`i`, una lista de [variedad, transcripción]), sus grabaciones en Wikimedia
+Commons (`a`, [variedad o lugar, archivo]), su silabación (`sb`, [sílabas, acentuación,
+longitud]), sus homófonos (`ho`, [palabra, los hablantes para quienes lo son]) y parónimos
+(`pa`), la etimología (`e`, un texto, o una lista de
 trozos en la que cada palabra enlazada es una lista: la palabra escrita y, si difiere, su
 entrada), las acepciones (`s`) y, para un verbo, el número del archivo de `c/` que contiene su
 conjugación (`c`). Cada acepción tiene su definición (`d`), sus marcas (`l`), sus ejemplos (`x`:

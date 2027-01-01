@@ -3,8 +3,8 @@ import conjugacion
 
 __js__ = {"@sveltejs/kit": ["redirect"]}
 
-# The conjugations are written at build (vite.config.js lists them), those past the budget drawn in
-# the browser by the shared page
+# Every conjugation, mode and tense is written at build (vite.config.js lists them); an address
+# spelt otherwise is drawn in the browser by the shared page
 prerender = "auto"
 
 
