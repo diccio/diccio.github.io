@@ -1,4 +1,4 @@
-# Builds the static site and publishes it on https://diccio.github.io (GitHub Pages)
+# Builds the static site and publishes it on https://diccio.app (GitHub Pages)
 name: Deploy
 
 on:

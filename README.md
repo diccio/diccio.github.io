@@ -1,4 +1,4 @@
-# [Diccio](https://diccio.github.io)
+# [Diccio](https://diccio.app)
 
 El diccionario libre del español, todas las palabras y todas las conjugaciones, según el
 Wikcionario.
@@ -9,8 +9,8 @@ Wikcionario.
 
 El sitio está escrito en Python con [Svelthon](https://svelthon.dev), componentes Svelte escritos
 en Python, y se sirve en archivos estáticos. Es el hermano español de
-[Dico](https://dico.forge.apps.education.fr), el diccionario libre del francés, y de
-[Dict](https://endict.github.io), el del inglés.
+[Dico](https://dicofr.app), el diccionario libre del francés, y de
+[Dict](https://endict.app), el del inglés.
 
 Lo que Diccio añade al Wikcionario y corrige en su extracción por kaikki se enumera en
 [SPECS.md](SPECS.md).

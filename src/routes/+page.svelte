@@ -9,7 +9,7 @@ DESCRIPTION = "El diccionario libre del español, todas las palabras y todas las
     <title>Diccio · El diccionario libre del español</title>
     <meta name="description" content={DESCRIPTION} />
     <meta property="og:title" content="Diccio" />
-    <meta property="og:url" content="https://diccio.github.io" />
+    <meta property="og:url" content="https://diccio.app" />
     <meta property="og:description" content={DESCRIPTION} />
 </svelte:head>
 
